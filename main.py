@@ -1,78 +1,67 @@
-from pathlib import Path
-
-from config import DATA_FOLDER, OUTPUT_FOLDER
-from data_validating import (
-    group_datasets_by_params,
-    load_datasets,
-    save_cleaned_grouped,
-    save_cleaned_individual,
-)
-from filtering import apply_savgol_filter
-from plotting import graph_grouped, graph_individual, show_plots
-from segmentation import save_segments, segment_by_voltage
+from config import DATA_DIR, OUTPUT_DIR, REQUIRED_COLUMNS
+from file_handler import discover_and_import_files, export_results
+from option_ui import confirm_save, get_user_selections
+from plotting import render_plots
+from processing import analyze_records
 
 
-def _prepare_output_dirs(mode_name: str, output_root: Path = OUTPUT_FOLDER) -> tuple[Path, Path, Path]:
-    base = output_root / mode_name
-    dirs = (base / "cleaned", base / "continuous", base / "png")
-    for sub in dirs:
-        sub.mkdir(parents=True, exist_ok=True)
-    return dirs
+def print_analysis_report(processed_results: list[dict], tasks: list[str]) -> None:
+    """Prints per-file peak, Delta U, and Gaussian center results to the console."""
+    total = len(processed_results)
+    for idx, res in enumerate(processed_results, start=1):
+        print(f"\n[{idx}/{total}] {res['file']} (U_1={res['U_1']} V, U_3={res['U_3']} V)")
+
+        if "maximum_point" in tasks:
+            peaks_str = ", ".join(
+                f"({px:.2f} V, {py:.2f} nA)"
+                for px, py in zip(res["peak_xs"], res["peak_ys"])
+            )
+            print(f"   Maximum Points : {peaks_str}")
+
+        if "peak_distance" in tasks:
+            du_str = (
+                ", ".join(f"{d:.2f} V" for d in res["delta_u"])
+                if res["delta_u"]
+                else "N/A (< 2 peaks)"
+            )
+            print(f"   Delta U        : [{du_str}]  |  Mean Delta U = {res['mean_delta_u']:.2f} V")
+
+        if "regression" in tasks:
+            centers = ", ".join(f"{popt[1]:.2f} V" for _, _, popt in res["gaussian_fits"])
+            print(f"   Gaussian Fit x0: [{centers}]")
 
 
-def run_pipeline(
-    mode: str,
-    data_folder: Path = DATA_FOLDER,
-    output_root: Path = OUTPUT_FOLDER,
-    domain_ranges: dict | None = None,
-    show: bool = True,
-) -> dict:
-    raw_datasets = load_datasets(data_folder)
-    if not raw_datasets:
-        print("No datasets available to process.")
-        return {}
+def main() -> None:
+    # 1. Discover and import CSV datasets
+    file_records = discover_and_import_files(DATA_DIR, REQUIRED_COLUMNS)
 
-    filtered = {name: apply_savgol_filter(df) for name, df in raw_datasets.items()}
+    # 2. Interactive file, task, and plot-mode selection
+    selected_records, tasks, plot_choice = get_user_selections(file_records)
 
-    if domain_ranges:
-        seg_dir = output_root / "segments"
-        for name, df in filtered.items():
-            save_segments(segment_by_voltage(df, domain_ranges), seg_dir, name)
+    # 3. Run numerical analysis (domain slicing, peak detection, Gaussian fit)
+    processed_results, summary_rows = analyze_records(selected_records, tasks)
+    print_analysis_report(processed_results, tasks)
 
-    if mode == "2":
-        cleaned_dir, continuous_dir, png_dir = _prepare_output_dirs("Grouped", output_root)
-        grouped = group_datasets_by_params(filtered)
-        print(f"\nFound {len(grouped)} parameter groups:")
-        for group_name, trials in grouped.items():
-            print(f"  - {group_name}: {list(trials.keys())}")
-            save_cleaned_grouped(group_name, trials, cleaned_dir)
-            graph_grouped(group_name, trials, continuous_dir, png_dir, close_fig=not show)
-    elif mode == "1":
-        cleaned_dir, continuous_dir, png_dir = _prepare_output_dirs("Individual", output_root)
-        for sample_name, df in filtered.items():
-            save_cleaned_individual(sample_name, df, cleaned_dir)
-            graph_individual(sample_name, df, continuous_dir, png_dir, close_fig=not show)
+    # 4. Visualize results
+    if "graph" in tasks:
+        render_plots(processed_results, tasks, plot_choice)
+
+    # 5. Optional export of cleaned CSVs and summary table
+    if not summary_rows:
+        print("\n[WARNING] No files produced valid results to save.")
+        return
+
+    if confirm_save(OUTPUT_DIR):
+        saved_dir = export_results(processed_results, summary_rows, OUTPUT_DIR)
+        print(f"\n[SAVED] Cleaned CSVs and summary exported to: {saved_dir}")
     else:
-        raise ValueError(f"Invalid mode '{mode}'. Choose '1' (Individual) or '2' (Grouped).")
-
-    if show:
-        show_plots()
-    return filtered
-
-
-def main():
-    print("\n================================")
-    print("FRANCK-HERTZ PROCESSING PIPELINE")
-    print("================================")
-
-    while True:
-        choice = input("\nChoose processing mode, [1] Individual or [2] Grouped (1/2): ").strip()
-        if choice in ("1", "2"):
-            break
-        print("Invalid choice. Please enter 1 or 2.")
-
-    run_pipeline(mode=choice, show=True)
+        print("\n[INFO] Skipping file export as requested.")
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except KeyboardInterrupt:
+        print("\n[INFO] Operation cancelled by user. Exiting cleanly.")
+    except Exception as e:
+        print(f"\n[ERROR] Fatal error: {e}")

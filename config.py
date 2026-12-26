@@ -1,22 +1,31 @@
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
+DATA_DIR = BASE_DIR / "data" if (BASE_DIR / "data").exists() else BASE_DIR / "Data"
+OUTPUT_DIR = DATA_DIR / "Processed_Dataset"
 
-_LOCAL_DATA = BASE_DIR / "data"
-DATA_FOLDER = _LOCAL_DATA if _LOCAL_DATA.exists() else BASE_DIR.parent / "Raw Data Modul 04" / "Raw Data CSV"
-OUTPUT_FOLDER = BASE_DIR / "results"
+TIME_COL = "Time t / s"
+U1_COL = "Voltage U_A1 / V"
+U3_COL = "Voltage U_B1 / V"
+Y_COL = "Collector current I_A / nA"
+X_COL = "Acceleration voltage U_B / V"
 
 REQUIRED_COLUMNS = [
-    "Time t / s",
-    "Voltage U_A1 / V",
-    "Voltage U_B1 / V",
-    "Collector current I_A / nA",
-    "Acceleration voltage U_B / V",
+    TIME_COL,
+    U1_COL,
+    U3_COL,
+    Y_COL,
+    X_COL,
 ]
 
-X_COLUMN = "Acceleration voltage U_B / V"
-Y_COLUMN = "Collector current I_A / nA"
-FILTERED_Y_COLUMN = "Filtered Collector current I_A / nA"
+ZERO_TO_NULL_COLS = [
+    U1_COL,
+    U3_COL,
+    Y_COL,
+    X_COL,
+]
 
-WINDOW_LENGTH = 15
-POLYORDER = 3
+DOMAIN_U_MIN = 10.0
+DOMAIN_U_MAX = 55.0
+MIN_PEAK_DISTANCE_V = 10.0
+GAUSSIAN_WINDOW_V = 2.5

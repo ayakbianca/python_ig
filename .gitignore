@@ -8,3 +8,9 @@ venv/
 # Editor / Runner
 .vscode/
 tempCodeRunnerFile.py
+
+# Generated outputs & local analysis artifacts
+data/Processed_Dataset/
+Processed_Output/
+results/
+graphify-out/
