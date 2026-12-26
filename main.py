@@ -1,87 +1,67 @@
 
-import re
-from collections import defaultdict
+from pathlib import Path
 
-import pandas as pd
-import matplotlib.pyplot as plt
-
-from data_processing import (
-    folder,
-    load_datasets,
-    plot_raw_data,
-    graph_individual,
-    graph_grouped
+from data_validating import (
+    discover_and_import_files,
+    get_user_selections
 )
 
-from filtering import apply_savgol_filter
+from data_processing import (
+    process_selected_files,
+    plot_results,
+    save_results
+)
+
+
+# Location of raw data
+MAIN_FOLDER = Path(__file__).parent / "Data"
+
+# Location of saved data
+OUTPUT_FOLDER = MAIN_FOLDER / "Processed_Dataset"
+
 
 def main():
 
-    # 1. LOAD, VALIDATE, AND CLEAN DATA
+    # 1. Import data and validation
+    file_records = discover_and_import_files(MAIN_FOLDER)
 
-    print("\n================================")
-    print("LOADING AND VALIDATING DATA")
-    print("================================")
+    # 2. User input and parameter selection
+    selected_records, tasks, plot_choice = get_user_selections(
+        file_records
+    )
 
-    datasets = load_datasets()
+    # 3. Data processing
+    processed_results, summary_rows = process_selected_files(
+        selected_records,
+        tasks
+    )
 
-    if not datasets:
-        print("No datasets available to process.")
-        return
+    # 4. Plotting
+    if "graph" in tasks and processed_results:
+        plot_results(
+            processed_results,
+            tasks,
+            plot_choice
+        )
 
-    print(f"\nTotal datasets loaded: {len(datasets)}")
+    # 5. Save processed data
+    save_results(
+        processed_results,
+        summary_rows,
+        OUTPUT_FOLDER
+    )
 
-    # 2. SELECT PROCESSING MODE
-
-    if not datasets:
-        print("No datasets available to process.")
-    else:
-        choice = input("\nChoose processing mode, [1] Individual or [2] Grouped by parameters (1/2): ").strip()
-
-        if choice == "2":
-            base_output = folder.parent / "Processed_Output" / "Grouped (5 subgroups)"
-            cleaned_folder = base_output / "cleaned"
-            continuous_folder = base_output / "continuous"
-            png_folder = base_output / "png"
-
-            for sub in (cleaned_folder, continuous_folder, png_folder):
-                sub.mkdir(parents=True, exist_ok=True)
-
-            # Group datasets by parameter prefix (removes _DATA1, _DATA2, _DATA3, etc.)
-            grouped_datasets = defaultdict(dict)
-            for sample_name, df in datasets.items():
-                group_key = re.sub(r"_DATA\d+$", "", sample_name, flags=re.IGNORECASE)
-                grouped_datasets[group_key][sample_name] = df
-
-            print(f"\nFound {len(grouped_datasets)} parameter groups:")
-            for group_name, trials in grouped_datasets.items():
-                print(f"  - {group_name}: {list(trials.keys())}")
-
-                # Combine cleaned DataFrames into one CSV with a 'Trial' column
-                combined_list = []
-                for trial_name, df_trial in trials.items():
-                    df_copy = df_trial.copy()
-                    df_copy.insert(0, "Trial", trial_name)
-                    combined_list.append(df_copy)
-
-                df_grouped_cleaned = pd.concat(combined_list, ignore_index=True)
-                df_grouped_cleaned.to_csv(cleaned_folder / f"{group_name}_grouped_cleaned.csv", index=False)
-
-                # Generate 1 combined graph per group (5 images total)
-                graph_grouped(group_name, trials, continuous_folder, png_folder)
-
-        else:
-            base_output = folder.parent / "Processed_Output" / "Individual"
-            cleaned_folder = base_output / "cleaned"
-            continuous_folder = base_output / "continuous"
-            png_folder = base_output / "png"
-
-            for sub in (cleaned_folder, continuous_folder, png_folder):
-                sub.mkdir(parents=True, exist_ok=True)
-            for sample_name, df in datasets.items():
-                df.to_csv(cleaned_folder / f"{sample_name}_cleaned.csv", index=False)
-                graph_individual(sample_name, df, continuous_folder, png_folder)
-        plt.show()
 
 if __name__ == "__main__":
-    main()
+
+    try:
+        main()
+
+    except KeyboardInterrupt:
+        print(
+            "\n[INFO] Operation cancelled by user. "
+            "Exiting cleanly."
+        )
+
+    except Exception as e:
+        print(f"\n[ERROR] Fatal error: {e}")
