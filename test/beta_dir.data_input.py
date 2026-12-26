@@ -8,7 +8,8 @@ from scipy.signal import savgol_filter
 from scipy.interpolate import make_interp_spline
 
 # Folder path
-folder = Path(r"..\Raw Data Modul 04\Raw Data CSV")
+# folder = Path(r"C:\Users\bened\Institut Teknologi Bandung\Haykal Naefta Fatiha - Metode Komputasi\Raw Data Modul 04\Raw Data CSV")
+folder = Path(r"beta_dir/Raw Data CSV")
 
 # Required columns in CSV data
 Required_Columns = [
@@ -19,34 +20,31 @@ Required_Columns = [
     "Acceleration voltage U_B / V"
 ]
 
-def load_datasets():
-    # File detection in folder
-    csv_files = list(folder.glob("*.csv"))
-    for file in csv_files:
-        print(file.name)
-    print(f"Total .csv files: {len(csv_files)}")
+# File detection in folder
+csv_files = list(folder.glob("*.csv"))
+for file in csv_files:
+    print(file.name)
+print(f"Total .csv files: {len(csv_files)}")
 
-    # Import data and save data in dataset
-    datasets = {}
-    for file in sorted(folder.glob("*.csv")):
-        df = pd.read_csv(file, sep=";", decimal=",", encoding="utf-8-sig")
-        df.columns = df.columns.str.strip()
+# Import data and save data in dataset
+datasets = {}
+for file in sorted(folder.glob("*.csv")):
+    df = pd.read_csv(file, sep=";", decimal=",", encoding="utf-8-sig")
+    df.columns = df.columns.str.strip()
 
-        missing = [col for col in Required_Columns if col not in df.columns]
-        if missing:
-            print(f"Skipping {file.name} - Missing columns: {missing}")
-            continue
+    missing = [col for col in Required_Columns if col not in df.columns]
+    if missing:
+        print(f"Skipping {file.name} - Missing columns: {missing}")
+        continue
 
-        df = df[Required_Columns].copy()
-        for col in Required_Columns:
-            df[col] = pd.to_numeric(df[col], errors="coerce")
+    df = df[Required_Columns].copy()
+    for col in Required_Columns:
+        df[col] = pd.to_numeric(df[col], errors="coerce")
 
-        df = df.dropna().reset_index(drop=True)
-        datasets[file.stem] = df
-        print(f"Cleaned & imported: {file.name} ({len(df)} valid rows)")
-    return datasets
+    df = df.dropna().reset_index(drop=True)
+    datasets[file.stem] = df
+    print(f"Cleaned & imported: {file.name} ({len(df)} valid rows)")
 
-# RAW DATA PLOTTING
 def plot_raw_data(sample_name: str, df_sample: pd.DataFrame):
     x_raw = df_sample["Acceleration voltage U_B / V"]
     y_raw = df_sample["Collector current I_A / nA"]
@@ -61,7 +59,6 @@ def plot_raw_data(sample_name: str, df_sample: pd.DataFrame):
     plt.tight_layout()
     plt.show()
 
-#CONTINUOUS SLPINE CURVE
 # Compute continuous spline curve for a single DataFrame
 def compute_continuous_curve(df_sample: pd.DataFrame, num_points: int = 500):
     df_sorted = df_sample.sort_values(by="Acceleration voltage U_B / V").drop_duplicates(
@@ -154,3 +151,54 @@ def graph_grouped(group_name: str, trials: dict, continuous_dir: Path, png_dir: 
     plt.legend()
     plt.tight_layout()
     plt.savefig(png_dir / f"{group_name}_grouped_plot.png", dpi=300, bbox_inches="tight")
+
+if __name__ == "__main__":
+    if not datasets:
+        print("No datasets available to process.")
+    else:
+        choice = input("\nChoose processing mode, [1] Individual or [2] Grouped by parameters (1/2): ").strip()
+
+        if choice == "2":
+            base_output = folder.parent / "Processed_Output" / "Grouped (5 subgroups)"
+            cleaned_folder = base_output / "cleaned"
+            continuous_folder = base_output / "continuous"
+            png_folder = base_output / "png"
+
+            for sub in (cleaned_folder, continuous_folder, png_folder):
+                sub.mkdir(parents=True, exist_ok=True)
+
+            # Group datasets by parameter prefix (removes _DATA1, _DATA2, _DATA3, etc.)
+            grouped_datasets = defaultdict(dict)
+            for sample_name, df in datasets.items():
+                group_key = re.sub(r"_DATA\d+$", "", sample_name, flags=re.IGNORECASE)
+                grouped_datasets[group_key][sample_name] = df
+
+            print(f"\nFound {len(grouped_datasets)} parameter groups:")
+            for group_name, trials in grouped_datasets.items():
+                print(f"  - {group_name}: {list(trials.keys())}")
+
+                # Combine cleaned DataFrames into one CSV with a 'Trial' column
+                combined_list = []
+                for trial_name, df_trial in trials.items():
+                    df_copy = df_trial.copy()
+                    df_copy.insert(0, "Trial", trial_name)
+                    combined_list.append(df_copy)
+
+                df_grouped_cleaned = pd.concat(combined_list, ignore_index=True)
+                df_grouped_cleaned.to_csv(cleaned_folder / f"{group_name}_grouped_cleaned.csv", index=False)
+
+                # Generate 1 combined graph per group (5 images total)
+                graph_grouped(group_name, trials, continuous_folder, png_folder)
+
+        else:
+            base_output = folder.parent / "Processed_Output" / "Individual"
+            cleaned_folder = base_output / "cleaned"
+            continuous_folder = base_output / "continuous"
+            png_folder = base_output / "png"
+
+            for sub in (cleaned_folder, continuous_folder, png_folder):
+                sub.mkdir(parents=True, exist_ok=True)
+            for sample_name, df in datasets.items():
+                df.to_csv(cleaned_folder / f"{sample_name}_cleaned.csv", index=False)
+                graph_individual(sample_name, df, continuous_folder, png_folder)
+        plt.show()

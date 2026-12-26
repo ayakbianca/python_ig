@@ -1,87 +1,78 @@
+from pathlib import Path
 
-import re
-from collections import defaultdict
-
-import pandas as pd
-import matplotlib.pyplot as plt
-
-from data_processing import (
-    folder,
+from config import DATA_FOLDER, OUTPUT_FOLDER
+from data_validating import (
+    group_datasets_by_params,
     load_datasets,
-    plot_raw_data,
-    graph_individual,
-    graph_grouped
+    save_cleaned_grouped,
+    save_cleaned_individual,
 )
-
 from filtering import apply_savgol_filter
+from plotting import graph_grouped, graph_individual, show_plots
+from segmentation import save_segments, segment_by_voltage
+
+
+def _prepare_output_dirs(mode_name: str, output_root: Path = OUTPUT_FOLDER) -> tuple[Path, Path, Path]:
+    base = output_root / mode_name
+    dirs = (base / "cleaned", base / "continuous", base / "png")
+    for sub in dirs:
+        sub.mkdir(parents=True, exist_ok=True)
+    return dirs
+
+
+def run_pipeline(
+    mode: str,
+    data_folder: Path = DATA_FOLDER,
+    output_root: Path = OUTPUT_FOLDER,
+    domain_ranges: dict | None = None,
+    show: bool = True,
+) -> dict:
+    raw_datasets = load_datasets(data_folder)
+    if not raw_datasets:
+        print("No datasets available to process.")
+        return {}
+
+    filtered = {name: apply_savgol_filter(df) for name, df in raw_datasets.items()}
+
+    if domain_ranges:
+        seg_dir = output_root / "segments"
+        for name, df in filtered.items():
+            save_segments(segment_by_voltage(df, domain_ranges), seg_dir, name)
+
+    if mode == "2":
+        cleaned_dir, continuous_dir, png_dir = _prepare_output_dirs("Grouped", output_root)
+        grouped = group_datasets_by_params(filtered)
+        print(f"\nFound {len(grouped)} parameter groups:")
+        for group_name, trials in grouped.items():
+            print(f"  - {group_name}: {list(trials.keys())}")
+            save_cleaned_grouped(group_name, trials, cleaned_dir)
+            graph_grouped(group_name, trials, continuous_dir, png_dir, close_fig=not show)
+    elif mode == "1":
+        cleaned_dir, continuous_dir, png_dir = _prepare_output_dirs("Individual", output_root)
+        for sample_name, df in filtered.items():
+            save_cleaned_individual(sample_name, df, cleaned_dir)
+            graph_individual(sample_name, df, continuous_dir, png_dir, close_fig=not show)
+    else:
+        raise ValueError(f"Invalid mode '{mode}'. Choose '1' (Individual) or '2' (Grouped).")
+
+    if show:
+        show_plots()
+    return filtered
+
 
 def main():
-
-    # 1. LOAD, VALIDATE, AND CLEAN DATA
-
     print("\n================================")
-    print("LOADING AND VALIDATING DATA")
+    print("FRANCK-HERTZ PROCESSING PIPELINE")
     print("================================")
 
-    datasets = load_datasets()
+    while True:
+        choice = input("\nChoose processing mode, [1] Individual or [2] Grouped (1/2): ").strip()
+        if choice in ("1", "2"):
+            break
+        print("Invalid choice. Please enter 1 or 2.")
 
-    if not datasets:
-        print("No datasets available to process.")
-        return
+    run_pipeline(mode=choice, show=True)
 
-    print(f"\nTotal datasets loaded: {len(datasets)}")
-
-    # 2. SELECT PROCESSING MODE
-
-    if not datasets:
-        print("No datasets available to process.")
-    else:
-        choice = input("\nChoose processing mode, [1] Individual or [2] Grouped by parameters (1/2): ").strip()
-
-        if choice == "2":
-            base_output = folder.parent / "Processed_Output" / "Grouped (5 subgroups)"
-            cleaned_folder = base_output / "cleaned"
-            continuous_folder = base_output / "continuous"
-            png_folder = base_output / "png"
-
-            for sub in (cleaned_folder, continuous_folder, png_folder):
-                sub.mkdir(parents=True, exist_ok=True)
-
-            # Group datasets by parameter prefix (removes _DATA1, _DATA2, _DATA3, etc.)
-            grouped_datasets = defaultdict(dict)
-            for sample_name, df in datasets.items():
-                group_key = re.sub(r"_DATA\d+$", "", sample_name, flags=re.IGNORECASE)
-                grouped_datasets[group_key][sample_name] = df
-
-            print(f"\nFound {len(grouped_datasets)} parameter groups:")
-            for group_name, trials in grouped_datasets.items():
-                print(f"  - {group_name}: {list(trials.keys())}")
-
-                # Combine cleaned DataFrames into one CSV with a 'Trial' column
-                combined_list = []
-                for trial_name, df_trial in trials.items():
-                    df_copy = df_trial.copy()
-                    df_copy.insert(0, "Trial", trial_name)
-                    combined_list.append(df_copy)
-
-                df_grouped_cleaned = pd.concat(combined_list, ignore_index=True)
-                df_grouped_cleaned.to_csv(cleaned_folder / f"{group_name}_grouped_cleaned.csv", index=False)
-
-                # Generate 1 combined graph per group (5 images total)
-                graph_grouped(group_name, trials, continuous_folder, png_folder)
-
-        else:
-            base_output = folder.parent / "Processed_Output" / "Individual"
-            cleaned_folder = base_output / "cleaned"
-            continuous_folder = base_output / "continuous"
-            png_folder = base_output / "png"
-
-            for sub in (cleaned_folder, continuous_folder, png_folder):
-                sub.mkdir(parents=True, exist_ok=True)
-            for sample_name, df in datasets.items():
-                df.to_csv(cleaned_folder / f"{sample_name}_cleaned.csv", index=False)
-                graph_individual(sample_name, df, continuous_folder, png_folder)
-        plt.show()
 
 if __name__ == "__main__":
     main()

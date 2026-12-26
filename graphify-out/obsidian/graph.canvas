@@ -1,0 +1,1169 @@
+{
+  "nodes": [
+    {
+      "id": "g0",
+      "type": "group",
+      "label": "Curve Spline & Plotting",
+      "x": 0,
+      "y": 0,
+      "width": 880,
+      "height": 420,
+      "color": "1"
+    },
+    {
+      "id": "n_plotting_py_dataframe",
+      "type": "file",
+      "file": "DataFrame_2.md",
+      "x": 20,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_plotting_py_path",
+      "type": "file",
+      "file": "Path_2.md",
+      "x": 220,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_plotting_compute_continuous_curve",
+      "type": "file",
+      "file": "compute_continuous_curve().md",
+      "x": 420,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_plotting_graph_grouped",
+      "type": "file",
+      "file": "graph_grouped().md",
+      "x": 620,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_plotting_graph_individual",
+      "type": "file",
+      "file": "graph_individual().md",
+      "x": 20,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_matplotlib_pyplot",
+      "type": "file",
+      "file": "matplotlib_pyplot.md",
+      "x": 220,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_numpy",
+      "type": "file",
+      "file": "numpy.md",
+      "x": 420,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_plotting_plot_raw_data",
+      "type": "file",
+      "file": "plot_raw_data().md",
+      "x": 620,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_plotting",
+      "type": "file",
+      "file": "plotting.py.md",
+      "x": 20,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scipy_interpolate",
+      "type": "file",
+      "file": "scipy_interpolate.md",
+      "x": 220,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_plotting_show_plots",
+      "type": "file",
+      "file": "show_plots().md",
+      "x": 420,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g1",
+      "type": "group",
+      "label": "Binned Peak Analysis (Standalone)",
+      "x": 960,
+      "y": 0,
+      "width": 660,
+      "height": 420,
+      "color": "2"
+    },
+    {
+      "id": "n_integration_rationale_128",
+      "type": "file",
+      "file": "Ekstraksi puncak berbasis bin fisis lokal. Menjamin puncak binarus rendah\u2026.md",
+      "x": 980,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_integration_rationale_99",
+      "type": "file",
+      "file": "Membaca CSV langsung dari kolom tegangan sejati U_B dan arus I_A..md",
+      "x": 1180,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_integration_rationale_73",
+      "type": "file",
+      "file": "Mendeteksi kolom Acceleration voltage U_B  V dan Collector current I_A  nA..md",
+      "x": 1380,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_integration_extract_peaks_per_bin",
+      "type": "file",
+      "file": "extract_peaks_per_bin().md",
+      "x": 980,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_integration",
+      "type": "file",
+      "file": "integration.py.md",
+      "x": 1180,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_integration_load_dataset_direct",
+      "type": "file",
+      "file": "load_dataset_direct().md",
+      "x": 1380,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_integration_resolve_exact_columns",
+      "type": "file",
+      "file": "resolve_exact_columns().md",
+      "x": 980,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scipy_stats",
+      "type": "file",
+      "file": "scipy_stats.md",
+      "x": 1180,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g2",
+      "type": "group",
+      "label": "Main Orchestrator & Pipeline",
+      "x": 1700,
+      "y": 0,
+      "width": 660,
+      "height": 420,
+      "color": "3"
+    },
+    {
+      "id": "n_main_py_path",
+      "type": "file",
+      "file": "Path_1.md",
+      "x": 1720,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_segmentation_py_path",
+      "type": "file",
+      "file": "Path_3.md",
+      "x": 1920,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_segmentation_rationale_37",
+      "type": "file",
+      "file": "Save each segmented domain as a separate CSV file..md",
+      "x": 2120,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_main_prepare_output_dirs",
+      "type": "file",
+      "file": "_prepare_output_dirs().md",
+      "x": 1720,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_main_main",
+      "type": "file",
+      "file": "main().md",
+      "x": 1920,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_main_run_pipeline",
+      "type": "file",
+      "file": "run_pipeline().md",
+      "x": 2120,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_segmentation_save_segments",
+      "type": "file",
+      "file": "save_segments().md",
+      "x": 1720,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g3",
+      "type": "group",
+      "label": "Main Orchestrator & Pipeline",
+      "x": 0,
+      "y": 500,
+      "width": 660,
+      "height": 400,
+      "color": "4"
+    },
+    {
+      "id": "n_segmentation_py_dataframe",
+      "type": "file",
+      "file": "DataFrame_3.md",
+      "x": 20,
+      "y": 580,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_config",
+      "type": "file",
+      "file": "config.py.md",
+      "x": 220,
+      "y": 580,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_main",
+      "type": "file",
+      "file": "main.py.md",
+      "x": 420,
+      "y": 580,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_pathlib",
+      "type": "file",
+      "file": "pathlib.md",
+      "x": 20,
+      "y": 660,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_segmentation_segment_by_voltage",
+      "type": "file",
+      "file": "segment_by_voltage().md",
+      "x": 220,
+      "y": 660,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_segmentation",
+      "type": "file",
+      "file": "segmentation.py.md",
+      "x": 420,
+      "y": 660,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g4",
+      "type": "group",
+      "label": "Data Loading & Validation",
+      "x": 960,
+      "y": 500,
+      "width": 660,
+      "height": 400,
+      "color": "5"
+    },
+    {
+      "id": "n_data_validating_py_dataframe",
+      "type": "file",
+      "file": "DataFrame.md",
+      "x": 980,
+      "y": 580,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_data_validating_py_path",
+      "type": "file",
+      "file": "Path.md",
+      "x": 1180,
+      "y": 580,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_data_validating_load_datasets",
+      "type": "file",
+      "file": "load_datasets().md",
+      "x": 1380,
+      "y": 580,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_pandas",
+      "type": "file",
+      "file": "pandas.md",
+      "x": 980,
+      "y": 660,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_data_validating_save_cleaned_grouped",
+      "type": "file",
+      "file": "save_cleaned_grouped().md",
+      "x": 1180,
+      "y": 660,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_data_validating_save_cleaned_individual",
+      "type": "file",
+      "file": "save_cleaned_individual().md",
+      "x": 1380,
+      "y": 660,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g5",
+      "type": "group",
+      "label": "Data Loading & Validation",
+      "x": 1700,
+      "y": 500,
+      "width": 660,
+      "height": 400,
+      "color": "6"
+    },
+    {
+      "id": "n_data_validating_rationale_48",
+      "type": "file",
+      "file": "Group trials by stripping trailing _DATAn or ' vn' suffixes..md",
+      "x": 1720,
+      "y": 580,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_collections",
+      "type": "file",
+      "file": "collections.md",
+      "x": 1920,
+      "y": 580,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_data_validating",
+      "type": "file",
+      "file": "data_validating.py.md",
+      "x": 2120,
+      "y": 580,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_data_validating_group_datasets_by_params",
+      "type": "file",
+      "file": "group_datasets_by_params().md",
+      "x": 1720,
+      "y": 660,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_re",
+      "type": "file",
+      "file": "re.md",
+      "x": 1920,
+      "y": 660,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g6",
+      "type": "group",
+      "label": "Savitzky-Golay Filtering",
+      "x": 0,
+      "y": 980,
+      "width": 600,
+      "height": 400,
+      "color": "1"
+    },
+    {
+      "id": "n_filtering_py_dataframe",
+      "type": "file",
+      "file": "DataFrame_1.md",
+      "x": 20,
+      "y": 1060,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_filtering_apply_savgol_filter",
+      "type": "file",
+      "file": "apply_savgol_filter().md",
+      "x": 220,
+      "y": 1060,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_filtering",
+      "type": "file",
+      "file": "filtering.py.md",
+      "x": 20,
+      "y": 1140,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_scipy_signal",
+      "type": "file",
+      "file": "scipy_signal.md",
+      "x": 220,
+      "y": 1140,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g7",
+      "type": "group",
+      "label": "Module Cluster 7",
+      "x": 960,
+      "y": 980,
+      "width": 600,
+      "height": 400,
+      "color": "2"
+    },
+    {
+      "id": "n_segmentation_rationale_47",
+      "type": "file",
+      "file": "Plot each domain separately..md",
+      "x": 980,
+      "y": 1060,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_segmentation_plot_segments",
+      "type": "file",
+      "file": "plot_segments().md",
+      "x": 1180,
+      "y": 1060,
+      "width": 180,
+      "height": 60
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_config_pathlib",
+      "fromNode": "n_config",
+      "toNode": "n_pathlib",
+      "label": "imports_from [EXTRACTED]"
+    },
+    {
+      "id": "e_data_validating_config",
+      "fromNode": "n_data_validating",
+      "toNode": "n_config",
+      "label": "imports_from [EXTRACTED]"
+    },
+    {
+      "id": "e_filtering_config",
+      "fromNode": "n_filtering",
+      "toNode": "n_config",
+      "label": "imports_from [EXTRACTED]"
+    },
+    {
+      "id": "e_main_config",
+      "fromNode": "n_main",
+      "toNode": "n_config",
+      "label": "imports_from [EXTRACTED]"
+    },
+    {
+      "id": "e_plotting_config",
+      "fromNode": "n_plotting",
+      "toNode": "n_config",
+      "label": "imports_from [EXTRACTED]"
+    },
+    {
+      "id": "e_segmentation_config",
+      "fromNode": "n_segmentation",
+      "toNode": "n_config",
+      "label": "imports_from [EXTRACTED]"
+    },
+    {
+      "id": "e_data_validating_collections",
+      "fromNode": "n_data_validating",
+      "toNode": "n_collections",
+      "label": "imports_from [EXTRACTED]"
+    },
+    {
+      "id": "e_data_validating_data_validating_group_datasets_by_params",
+      "fromNode": "n_data_validating",
+      "toNode": "n_data_validating_group_datasets_by_params",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_data_validating_data_validating_load_datasets",
+      "fromNode": "n_data_validating",
+      "toNode": "n_data_validating_load_datasets",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_data_validating_data_validating_save_cleaned_grouped",
+      "fromNode": "n_data_validating",
+      "toNode": "n_data_validating_save_cleaned_grouped",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_data_validating_data_validating_save_cleaned_individual",
+      "fromNode": "n_data_validating",
+      "toNode": "n_data_validating_save_cleaned_individual",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_data_validating_pandas",
+      "fromNode": "n_data_validating",
+      "toNode": "n_pandas",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_data_validating_pathlib",
+      "fromNode": "n_data_validating",
+      "toNode": "n_pathlib",
+      "label": "imports_from [EXTRACTED]"
+    },
+    {
+      "id": "e_data_validating_re",
+      "fromNode": "n_data_validating",
+      "toNode": "n_re",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_main_data_validating",
+      "fromNode": "n_main",
+      "toNode": "n_data_validating",
+      "label": "imports_from [EXTRACTED]"
+    },
+    {
+      "id": "e_data_validating_load_datasets_data_validating_py_path",
+      "fromNode": "n_data_validating_load_datasets",
+      "toNode": "n_data_validating_py_path",
+      "label": "references [EXTRACTED]"
+    },
+    {
+      "id": "e_data_validating_load_datasets_pandas",
+      "fromNode": "n_data_validating_load_datasets",
+      "toNode": "n_pandas",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_main_data_validating_load_datasets",
+      "fromNode": "n_main",
+      "toNode": "n_data_validating_load_datasets",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_main_run_pipeline_data_validating_load_datasets",
+      "fromNode": "n_main_run_pipeline",
+      "toNode": "n_data_validating_load_datasets",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_data_validating_save_cleaned_grouped_data_validating_py_path",
+      "fromNode": "n_data_validating_save_cleaned_grouped",
+      "toNode": "n_data_validating_py_path",
+      "label": "references [EXTRACTED]"
+    },
+    {
+      "id": "e_data_validating_save_cleaned_individual_data_validating_py_path",
+      "fromNode": "n_data_validating_save_cleaned_individual",
+      "toNode": "n_data_validating_py_path",
+      "label": "references [EXTRACTED]"
+    },
+    {
+      "id": "e_data_validating_group_datasets_by_params_re",
+      "fromNode": "n_data_validating_group_datasets_by_params",
+      "toNode": "n_re",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_data_validating_rationale_48_data_validating_group_datasets_by_params",
+      "fromNode": "n_data_validating_rationale_48",
+      "toNode": "n_data_validating_group_datasets_by_params",
+      "label": "rationale_for [EXTRACTED]"
+    },
+    {
+      "id": "e_main_data_validating_group_datasets_by_params",
+      "fromNode": "n_main",
+      "toNode": "n_data_validating_group_datasets_by_params",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_main_run_pipeline_data_validating_group_datasets_by_params",
+      "fromNode": "n_main_run_pipeline",
+      "toNode": "n_data_validating_group_datasets_by_params",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_data_validating_save_cleaned_individual_data_validating_py_dataframe",
+      "fromNode": "n_data_validating_save_cleaned_individual",
+      "toNode": "n_data_validating_py_dataframe",
+      "label": "references [EXTRACTED]"
+    },
+    {
+      "id": "e_main_data_validating_save_cleaned_individual",
+      "fromNode": "n_main",
+      "toNode": "n_data_validating_save_cleaned_individual",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_main_run_pipeline_data_validating_save_cleaned_individual",
+      "fromNode": "n_main_run_pipeline",
+      "toNode": "n_data_validating_save_cleaned_individual",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_data_validating_save_cleaned_grouped_pandas",
+      "fromNode": "n_data_validating_save_cleaned_grouped",
+      "toNode": "n_pandas",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_main_data_validating_save_cleaned_grouped",
+      "fromNode": "n_main",
+      "toNode": "n_data_validating_save_cleaned_grouped",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_main_run_pipeline_data_validating_save_cleaned_grouped",
+      "fromNode": "n_main_run_pipeline",
+      "toNode": "n_data_validating_save_cleaned_grouped",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_filtering_filtering_apply_savgol_filter",
+      "fromNode": "n_filtering",
+      "toNode": "n_filtering_apply_savgol_filter",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_filtering_pandas",
+      "fromNode": "n_filtering",
+      "toNode": "n_pandas",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_filtering_scipy_signal",
+      "fromNode": "n_filtering",
+      "toNode": "n_scipy_signal",
+      "label": "imports_from [EXTRACTED]"
+    },
+    {
+      "id": "e_main_filtering",
+      "fromNode": "n_main",
+      "toNode": "n_filtering",
+      "label": "imports_from [EXTRACTED]"
+    },
+    {
+      "id": "e_filtering_apply_savgol_filter_filtering_py_dataframe",
+      "fromNode": "n_filtering_apply_savgol_filter",
+      "toNode": "n_filtering_py_dataframe",
+      "label": "references [EXTRACTED]"
+    },
+    {
+      "id": "e_main_filtering_apply_savgol_filter",
+      "fromNode": "n_main",
+      "toNode": "n_filtering_apply_savgol_filter",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_main_run_pipeline_filtering_apply_savgol_filter",
+      "fromNode": "n_main_run_pipeline",
+      "toNode": "n_filtering_apply_savgol_filter",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_integration_integration_extract_peaks_per_bin",
+      "fromNode": "n_integration",
+      "toNode": "n_integration_extract_peaks_per_bin",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_integration_integration_load_dataset_direct",
+      "fromNode": "n_integration",
+      "toNode": "n_integration_load_dataset_direct",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_integration_integration_resolve_exact_columns",
+      "fromNode": "n_integration",
+      "toNode": "n_integration_resolve_exact_columns",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_integration_matplotlib_pyplot",
+      "fromNode": "n_integration",
+      "toNode": "n_matplotlib_pyplot",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_integration_numpy",
+      "fromNode": "n_integration",
+      "toNode": "n_numpy",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_integration_pandas",
+      "fromNode": "n_integration",
+      "toNode": "n_pandas",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_integration_pathlib",
+      "fromNode": "n_integration",
+      "toNode": "n_pathlib",
+      "label": "imports_from [EXTRACTED]"
+    },
+    {
+      "id": "e_integration_scipy_signal",
+      "fromNode": "n_integration",
+      "toNode": "n_scipy_signal",
+      "label": "imports_from [EXTRACTED]"
+    },
+    {
+      "id": "e_integration_scipy_stats",
+      "fromNode": "n_integration",
+      "toNode": "n_scipy_stats",
+      "label": "imports_from [EXTRACTED]"
+    },
+    {
+      "id": "e_integration_load_dataset_direct_integration_resolve_exact_columns",
+      "fromNode": "n_integration_load_dataset_direct",
+      "toNode": "n_integration_resolve_exact_columns",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_integration_rationale_73_integration_resolve_exact_columns",
+      "fromNode": "n_integration_rationale_73",
+      "toNode": "n_integration_resolve_exact_columns",
+      "label": "rationale_for [EXTRACTED]"
+    },
+    {
+      "id": "e_integration_load_dataset_direct_pandas",
+      "fromNode": "n_integration_load_dataset_direct",
+      "toNode": "n_pandas",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_integration_rationale_99_integration_load_dataset_direct",
+      "fromNode": "n_integration_rationale_99",
+      "toNode": "n_integration_load_dataset_direct",
+      "label": "rationale_for [EXTRACTED]"
+    },
+    {
+      "id": "e_integration_extract_peaks_per_bin_numpy",
+      "fromNode": "n_integration_extract_peaks_per_bin",
+      "toNode": "n_numpy",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_integration_rationale_128_integration_extract_peaks_per_bin",
+      "fromNode": "n_integration_rationale_128",
+      "toNode": "n_integration_extract_peaks_per_bin",
+      "label": "rationale_for [EXTRACTED]"
+    },
+    {
+      "id": "e_main_main_main",
+      "fromNode": "n_main",
+      "toNode": "n_main_main",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_main_main_prepare_output_dirs",
+      "fromNode": "n_main",
+      "toNode": "n_main_prepare_output_dirs",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_main_main_run_pipeline",
+      "fromNode": "n_main",
+      "toNode": "n_main_run_pipeline",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_main_pathlib",
+      "fromNode": "n_main",
+      "toNode": "n_pathlib",
+      "label": "imports_from [EXTRACTED]"
+    },
+    {
+      "id": "e_main_plotting",
+      "fromNode": "n_main",
+      "toNode": "n_plotting",
+      "label": "imports_from [EXTRACTED]"
+    },
+    {
+      "id": "e_main_plotting_graph_grouped",
+      "fromNode": "n_main",
+      "toNode": "n_plotting_graph_grouped",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_main_plotting_graph_individual",
+      "fromNode": "n_main",
+      "toNode": "n_plotting_graph_individual",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_main_plotting_show_plots",
+      "fromNode": "n_main",
+      "toNode": "n_plotting_show_plots",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_main_segmentation",
+      "fromNode": "n_main",
+      "toNode": "n_segmentation",
+      "label": "imports_from [EXTRACTED]"
+    },
+    {
+      "id": "e_main_segmentation_save_segments",
+      "fromNode": "n_main",
+      "toNode": "n_segmentation_save_segments",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_main_segmentation_segment_by_voltage",
+      "fromNode": "n_main",
+      "toNode": "n_segmentation_segment_by_voltage",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_main_prepare_output_dirs_main_py_path",
+      "fromNode": "n_main_prepare_output_dirs",
+      "toNode": "n_main_py_path",
+      "label": "references [EXTRACTED]"
+    },
+    {
+      "id": "e_main_run_pipeline_main_prepare_output_dirs",
+      "fromNode": "n_main_run_pipeline",
+      "toNode": "n_main_prepare_output_dirs",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_main_run_pipeline_main_py_path",
+      "fromNode": "n_main_run_pipeline",
+      "toNode": "n_main_py_path",
+      "label": "references [EXTRACTED]"
+    },
+    {
+      "id": "e_main_main_main_run_pipeline",
+      "fromNode": "n_main_main",
+      "toNode": "n_main_run_pipeline",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_main_run_pipeline_plotting_graph_grouped",
+      "fromNode": "n_main_run_pipeline",
+      "toNode": "n_plotting_graph_grouped",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_main_run_pipeline_plotting_graph_individual",
+      "fromNode": "n_main_run_pipeline",
+      "toNode": "n_plotting_graph_individual",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_main_run_pipeline_plotting_show_plots",
+      "fromNode": "n_main_run_pipeline",
+      "toNode": "n_plotting_show_plots",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_main_run_pipeline_segmentation_save_segments",
+      "fromNode": "n_main_run_pipeline",
+      "toNode": "n_segmentation_save_segments",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_main_run_pipeline_segmentation_segment_by_voltage",
+      "fromNode": "n_main_run_pipeline",
+      "toNode": "n_segmentation_segment_by_voltage",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_plotting_matplotlib_pyplot",
+      "fromNode": "n_plotting",
+      "toNode": "n_matplotlib_pyplot",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_plotting_numpy",
+      "fromNode": "n_plotting",
+      "toNode": "n_numpy",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_plotting_pandas",
+      "fromNode": "n_plotting",
+      "toNode": "n_pandas",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_plotting_pathlib",
+      "fromNode": "n_plotting",
+      "toNode": "n_pathlib",
+      "label": "imports_from [EXTRACTED]"
+    },
+    {
+      "id": "e_plotting_plotting_compute_continuous_curve",
+      "fromNode": "n_plotting",
+      "toNode": "n_plotting_compute_continuous_curve",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_plotting_plotting_graph_grouped",
+      "fromNode": "n_plotting",
+      "toNode": "n_plotting_graph_grouped",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_plotting_plotting_graph_individual",
+      "fromNode": "n_plotting",
+      "toNode": "n_plotting_graph_individual",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_plotting_plotting_plot_raw_data",
+      "fromNode": "n_plotting",
+      "toNode": "n_plotting_plot_raw_data",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_plotting_plotting_show_plots",
+      "fromNode": "n_plotting",
+      "toNode": "n_plotting_show_plots",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_plotting_scipy_interpolate",
+      "fromNode": "n_plotting",
+      "toNode": "n_scipy_interpolate",
+      "label": "imports_from [EXTRACTED]"
+    },
+    {
+      "id": "e_plotting_plot_raw_data_matplotlib_pyplot",
+      "fromNode": "n_plotting_plot_raw_data",
+      "toNode": "n_matplotlib_pyplot",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_plotting_plot_raw_data_plotting_py_dataframe",
+      "fromNode": "n_plotting_plot_raw_data",
+      "toNode": "n_plotting_py_dataframe",
+      "label": "references [EXTRACTED]"
+    },
+    {
+      "id": "e_plotting_compute_continuous_curve_plotting_py_dataframe",
+      "fromNode": "n_plotting_compute_continuous_curve",
+      "toNode": "n_plotting_py_dataframe",
+      "label": "references [EXTRACTED]"
+    },
+    {
+      "id": "e_plotting_graph_individual_plotting_py_dataframe",
+      "fromNode": "n_plotting_graph_individual",
+      "toNode": "n_plotting_py_dataframe",
+      "label": "references [EXTRACTED]"
+    },
+    {
+      "id": "e_plotting_compute_continuous_curve_numpy",
+      "fromNode": "n_plotting_compute_continuous_curve",
+      "toNode": "n_numpy",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_plotting_graph_grouped_plotting_compute_continuous_curve",
+      "fromNode": "n_plotting_graph_grouped",
+      "toNode": "n_plotting_compute_continuous_curve",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_plotting_graph_individual_plotting_compute_continuous_curve",
+      "fromNode": "n_plotting_graph_individual",
+      "toNode": "n_plotting_compute_continuous_curve",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_plotting_graph_individual_matplotlib_pyplot",
+      "fromNode": "n_plotting_graph_individual",
+      "toNode": "n_matplotlib_pyplot",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_plotting_graph_individual_pandas",
+      "fromNode": "n_plotting_graph_individual",
+      "toNode": "n_pandas",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_plotting_graph_individual_plotting_py_path",
+      "fromNode": "n_plotting_graph_individual",
+      "toNode": "n_plotting_py_path",
+      "label": "references [EXTRACTED]"
+    },
+    {
+      "id": "e_plotting_graph_grouped_plotting_py_path",
+      "fromNode": "n_plotting_graph_grouped",
+      "toNode": "n_plotting_py_path",
+      "label": "references [EXTRACTED]"
+    },
+    {
+      "id": "e_plotting_graph_grouped_matplotlib_pyplot",
+      "fromNode": "n_plotting_graph_grouped",
+      "toNode": "n_matplotlib_pyplot",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_plotting_graph_grouped_numpy",
+      "fromNode": "n_plotting_graph_grouped",
+      "toNode": "n_numpy",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_plotting_graph_grouped_pandas",
+      "fromNode": "n_plotting_graph_grouped",
+      "toNode": "n_pandas",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_plotting_show_plots_matplotlib_pyplot",
+      "fromNode": "n_plotting_show_plots",
+      "toNode": "n_matplotlib_pyplot",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_segmentation_pandas",
+      "fromNode": "n_segmentation",
+      "toNode": "n_pandas",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_segmentation_pathlib",
+      "fromNode": "n_segmentation",
+      "toNode": "n_pathlib",
+      "label": "imports_from [EXTRACTED]"
+    },
+    {
+      "id": "e_segmentation_segmentation_plot_segments",
+      "fromNode": "n_segmentation",
+      "toNode": "n_segmentation_plot_segments",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_segmentation_segmentation_save_segments",
+      "fromNode": "n_segmentation",
+      "toNode": "n_segmentation_save_segments",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_segmentation_segmentation_segment_by_voltage",
+      "fromNode": "n_segmentation",
+      "toNode": "n_segmentation_segment_by_voltage",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_segmentation_segment_by_voltage_segmentation_py_dataframe",
+      "fromNode": "n_segmentation_segment_by_voltage",
+      "toNode": "n_segmentation_py_dataframe",
+      "label": "references [EXTRACTED]"
+    },
+    {
+      "id": "e_segmentation_rationale_37_segmentation_save_segments",
+      "fromNode": "n_segmentation_rationale_37",
+      "toNode": "n_segmentation_save_segments",
+      "label": "rationale_for [EXTRACTED]"
+    },
+    {
+      "id": "e_segmentation_save_segments_segmentation_py_path",
+      "fromNode": "n_segmentation_save_segments",
+      "toNode": "n_segmentation_py_path",
+      "label": "references [EXTRACTED]"
+    },
+    {
+      "id": "e_segmentation_rationale_47_segmentation_plot_segments",
+      "fromNode": "n_segmentation_rationale_47",
+      "toNode": "n_segmentation_plot_segments",
+      "label": "rationale_for [EXTRACTED]"
+    }
+  ]
+}
