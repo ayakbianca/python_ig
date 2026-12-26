@@ -22,21 +22,21 @@ OUTPUT_FOLDER = MAIN_FOLDER / "Processed_Dataset"
 
 def main():
 
-    # 1. Import data and validation
+    #Import data and validation
     file_records = discover_and_import_files(MAIN_FOLDER)
 
-    # 2. User input and parameter selection
+    #User input and parameter selection
     selected_records, tasks, plot_choice = get_user_selections(
         file_records
     )
 
-    # 3. Data processing
+    #Data processing
     processed_results, summary_rows = process_selected_files(
         selected_records,
         tasks
     )
 
-    # 4. Plotting
+    #Plotting
     if "graph" in tasks and processed_results:
         plot_results(
             processed_results,
@@ -44,7 +44,7 @@ def main():
             plot_choice
         )
 
-    # 5. Save processed data
+    #Save processed data
     save_results(
         processed_results,
         summary_rows,
