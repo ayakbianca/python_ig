@@ -1,42 +1,11 @@
-
 import numpy as np
 from scipy.optimize import curve_fit
-from scipy.signal import find_peaks
 
-from data_processing import (
-    finite_difference,
-    slice_by_domain
-)
+from segmentation import slice_by_domain
+from peak_detection import detect_all_peaks
 
 
-def gradient_ascent_peak(
-    x,
-    y,
-    start_x,
-    lr=0.02,
-    tol=1e-5,
-    max_iter=500
-):
-    curr_x = start_x
-    dydx = finite_difference(x, y)
-
-    for _ in range(max_iter):
-        grad = np.interp(curr_x, x, dydx)
-
-        next_x = np.clip(
-            curr_x + lr * grad,
-            x.min(),
-            x.max()
-        )
-
-        if abs(next_x - curr_x) < tol:
-            curr_x = next_x
-            break
-
-        curr_x = next_x
-
-    return float(curr_x), float(np.interp(curr_x, x, y))
-
+# 1. GAUSSIAN MODEL
 
 def gaussian_model(x, a, x0, sigma, offset):
     return (
@@ -45,14 +14,18 @@ def gaussian_model(x, a, x0, sigma, offset):
     )
 
 
+# 2. GAUSSIAN FITTING
+
 def fit_peaks_gaussian(x, y, peak_xs, peak_ys):
-    """Fits a Gaussian curve around each detected local maximum."""
 
     fits = []
 
     for px, py in zip(peak_xs, peak_ys):
 
-        window_mask = (x >= px - 2.5) & (x <= px + 2.5)
+        window_mask = (
+            (x >= px - 2.5) &
+            (x <= px + 2.5)
+        )
 
         x_win = x[window_mask]
         y_win = y[window_mask]
@@ -87,73 +60,13 @@ def fit_peaks_gaussian(x, y, peak_xs, peak_ys):
     return fits
 
 
-def detect_all_peaks(x, y):
-    """
-    Finds all local maxima, refines their positions,
-    and calculates peak-to-peak distances (Delta U).
-    """
+# 3. PEAK ANALYSIS
 
-    if len(x) < 3:
-        return [], [], [], np.nan
-
-    avg_dx = np.mean(np.diff(x))
-
-    min_dist_samples = max(
-        1,
-        int(10.0 / avg_dx)
-    )
-
-    raw_indices, _ = find_peaks(
-        y,
-        distance=min_dist_samples,
-        prominence=0.05 * (np.max(y) - np.min(y))
-    )
-
-    refined_peaks = []
-
-    for idx in raw_indices:
-
-        px, py = gradient_ascent_peak(
-            x,
-            y,
-            start_x=x[idx]
-        )
-
-        refined_peaks.append((px, py))
-
-    if not refined_peaks:
-
-        idx = int(np.argmax(y))
-
-        refined_peaks.append(
-            gradient_ascent_peak(
-                x,
-                y,
-                start_x=x[idx]
-            )
-        )
-
-    refined_peaks.sort(key=lambda p: p[0])
-
-    peak_xs = [p[0] for p in refined_peaks]
-    peak_ys = [p[1] for p in refined_peaks]
-
-    delta_u = (
-        list(np.diff(peak_xs))
-        if len(peak_xs) >= 2
-        else []
-    )
-
-    mean_delta_u = (
-        float(np.mean(delta_u))
-        if delta_u
-        else np.nan
-    )
-
-    return peak_xs, peak_ys, delta_u, mean_delta_u
-
-
-def process_selected_files(selected_records, tasks):
+def process_selected_files(
+    selected_records,
+    tasks,
+    peak_method="gradient_ascent"
+):
 
     processed_results = []
     summary_rows = []
@@ -166,6 +79,7 @@ def process_selected_files(selected_records, tasks):
         u1 = rec["U_1"]
         u3 = rec["U_3"]
 
+        # A. Domain Segmentation
         x, y = slice_by_domain(
             df,
             u_min=10.0,
@@ -180,16 +94,43 @@ def process_selected_files(selected_records, tasks):
             )
             continue
 
-        peak_xs, peak_ys, delta_u, mean_delta_u = detect_all_peaks(
-            x, y
+        # B. Peak Detection
+        peak_xs = detect_all_peaks(
+            x,
+            y,
+            method=peak_method
         )
 
+        peak_xs = list(peak_xs)
+
+        peak_ys = [
+            float(np.interp(px, x, y))
+            for px in peak_xs
+        ]
+
+        # C. Peak Distance (Delta U)
+        delta_u = (
+            list(np.diff(peak_xs))
+            if len(peak_xs) >= 2
+            else []
+        )
+
+        mean_delta_u = (
+            float(np.mean(delta_u))
+            if delta_u
+            else np.nan
+        )
+
+        # D. Gaussian Fitting
         gaussian_fits = (
-            fit_peaks_gaussian(x, y, peak_xs, peak_ys)
+            fit_peaks_gaussian(
+                x, y, peak_xs, peak_ys
+            )
             if "regression" in tasks
             else []
         )
 
+        # E. Store Results
         res = {
             "file": fname,
             "U_1": u1,

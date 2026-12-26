@@ -1,5 +1,5 @@
-
 from pathlib import Path
+import questionary
 
 from validating import (
     discover_and_import_files,
@@ -28,10 +28,37 @@ def main():
         file_records
     )
 
+#metode mana
+    peak_method = questionary.select(
+        "Select peak detection method:",
+        choices=[
+            questionary.Choice(
+                "Gradient Ascent",
+                value="gradient_ascent"
+            ),
+            questionary.Choice(
+                "Newton-Raphson",
+                value="newton_raphson"
+            ),
+            questionary.Choice(
+                "Bisection",
+                value="bisection"
+            )
+        ]
+    ).ask()
+
+    if peak_method is None:
+        raise KeyboardInterrupt(
+            "Peak detection selection cancelled."
+        )
+
+    print(f"\nSelected method: {peak_method}")
+    
     # 3. Data processing and peak analysis
     processed_results, summary_rows = process_selected_files(
         selected_records,
-        tasks
+        tasks,
+        peak_method
     )
 
     # 4. Plotting
