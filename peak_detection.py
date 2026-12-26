@@ -167,7 +167,7 @@ def detect_candidate_peaks(
     min_distance=10,
     prominence_ratio=0.05
 ):
-    # Mendeteksi kandidat puncak menggunakan scipy.find_peaks.
+    # Deteksi kandidat puncak menggunakan scipy.find_peaks.
 
     x = np.asarray(x, dtype=float)
     y = np.asarray(y, dtype=float)
@@ -194,7 +194,7 @@ def detect_candidate_peaks(
 
 def refine_peak(x, y, start_x, method="gradient_ascent"):
 
-#     Memperhalus posisi puncak menggunakan metode tertentu.
+    #Memperhalus posisi puncak menggunakan metode tertentu.
 
     if method == "gradient_ascent":
         return gradient_ascent_peak(x, y, start_x)
