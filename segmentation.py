@@ -21,6 +21,10 @@ def slice_by_domain(
 
     sliced_df = (
         valid_df[mask]
+        .groupby("Acceleration voltage U_B / V", as_index=False)[       # Cegah duplikasi nilai U_B dengan mengambil rata-rata I_A
+            "Collector current I_A / nA"
+        ]
+        .mean()
         .sort_values(by="Acceleration voltage U_B / V")
         .reset_index(drop=True)
     )

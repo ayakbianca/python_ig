@@ -3,6 +3,7 @@ from scipy.optimize import curve_fit
 
 from segmentation import slice_by_domain
 from peak_detection import detect_all_peaks
+from savgol_filter import savgol_numpy
 
 
 # 1. GAUSSIAN MODEL
@@ -65,7 +66,8 @@ def fit_peaks_gaussian(x, y, peak_xs, peak_ys):
 def process_selected_files(
     selected_records,
     tasks,
-    peak_method="gradient_ascent"
+    peak_method="gradient_ascent",
+    use_savgol=False
 ):
 
     processed_results = []
@@ -93,6 +95,9 @@ def process_selected_files(
                 f"({len(x)} found)."
             )
             continue
+
+        if use_savgol and len(y) >= 9:
+            y = savgol_numpy(y, 9, 3)
 
         # B. Peak Detection
         peak_xs = detect_all_peaks(

@@ -2,15 +2,22 @@
 import numpy as np
 from scipy.signal import find_peaks
 from scipy.optimize import curve_fit
+from Finite_Difference import finite_difference
 
 
-def calculate_derivatives(x, y):
+'''def calculate_derivatives(x, y):
 
-    # Menghitung turunan pertama dan kedua secara numerik.
 
     first_derivative = np.gradient(y, x)
     second_derivative = np.gradient(first_derivative, x)
 
+    return first_derivative, second_derivative'''
+    
+    
+# Menghitung turunan pertama dan kedua secara numerik dengan memanggil fungsi finite_difference.
+def calculate_derivatives(x, y):
+    first_derivative = finite_difference(x, y)
+    second_derivative = finite_difference(x, first_derivative)
     return first_derivative, second_derivative
 
 

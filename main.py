@@ -54,11 +54,25 @@ def main():
 
     print(f"\nSelected method: {peak_method}")
     
+    use_savgol = questionary.select(
+        "Select data preprocessing:",
+        choices=[
+            questionary.Choice("Filter Savitzky-Golay", value=True),
+            questionary.Choice("Data Mentah (tanpa filter)", value=False),
+        ],
+    ).ask()
+
+    if use_savgol is None:
+        raise KeyboardInterrupt("Preprocessing selection cancelled.")
+
+    print(f"Selected filter: {'Savitzky-Golay' if use_savgol else 'Raw'}")
+
     # 3. Data processing and peak analysis
     processed_results, summary_rows = process_selected_files(
         selected_records,
         tasks,
-        peak_method
+        peak_method,
+        use_savgol
     )
 
     # 4. Plotting
