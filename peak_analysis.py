@@ -66,7 +66,6 @@ def fit_peaks_gaussian(x, y, peak_xs, peak_ys):
 def process_selected_files(
     selected_records,
     tasks,
-    peak_method="gradient_ascent",
     use_savgol=False
 ):
 
@@ -100,11 +99,7 @@ def process_selected_files(
             y = savgol_numpy(y, 9, 3)
 
         # B. Peak Detection
-        peak_xs = detect_all_peaks(
-            x,
-            y,
-            method=peak_method
-        )
+        peak_xs = detect_all_peaks(x, y)
 
         peak_xs = list(peak_xs)
 
