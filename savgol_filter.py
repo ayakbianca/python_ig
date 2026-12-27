@@ -45,36 +45,8 @@ def savgol_numpy(y: np.ndarray, window_length: int = 9, polyorder: int = 3) -> n
     return y_smooth
 
 
-'''
-import numpy as np
-
-# shortcut: assumes uniform x spacing; switch to per-window OLS on (x - x[i]) if U_B step varies strongly
-def savgol_numpy(y, window_length: int = 9, polyorder: int = 3) -> np.ndarray:
-    y = np.asarray(y, dtype=float)
-    if window_length < 3 or window_length % 2 == 0 or not (0 <= polyorder < window_length) or len(y) < window_length:
-        raise ValueError("Butuh window_length ganjil >= 3, 0 <= polyorder < window_length, dan len(y) >= window_length.")
-
-    m = window_length // 2
-    A = np.vander(np.arange(-m, m + 1), polyorder + 1, increasing=True)
-    C = np.linalg.pinv(A)  # SVD pinv menghindari ill-conditioning A^T A pada orde tinggi
-
-    out = np.empty_like(y)
-    out[m:-m] = np.correlate(y, C[0], mode="valid")
-    out[:m] = A[:m] @ (C @ y[:window_length])
-    out[-m:] = A[m + 1 :] @ (C @ y[-window_length:])
-    return out
-
-
 if __name__ == "__main__":
     x = np.linspace(-3, 3, 25)
     poly = x**3 - 2 * x + 1
     assert np.allclose(savgol_numpy(poly, 9, 3), poly)
     print("OK")
-+ 1 :] @ coeffs_right
-
-    return y_smooth 1 :] @ coeffs_right
-
-    return y_smooth 1 :] @ coeffs_right
-
-    return y_smooth
-    '''

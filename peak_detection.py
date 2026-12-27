@@ -5,15 +5,6 @@ from scipy.optimize import curve_fit
 from Finite_Difference import finite_difference
 
 
-'''def calculate_derivatives(x, y):
-
-
-    first_derivative = np.gradient(y, x)
-    second_derivative = np.gradient(first_derivative, x)
-
-    return first_derivative, second_derivative'''
-    
-    
 # Menghitung turunan pertama dan kedua secara numerik dengan memanggil fungsi finite_difference.
 def calculate_derivatives(x, y):
     first_derivative = finite_difference(x, y)

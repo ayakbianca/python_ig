@@ -16,7 +16,7 @@ def finite_difference(x, y) -> np.ndarray:
     # Ujung kiri: Forward Difference
     dydx[0] = (y[1] - y[0]) / (x[1] - x[0])
 
-    # Titik tengah: Central Differencegi
+    # Titik tengah: Central Difference
     for i in range(1, n - 1):
         dydx[i] = (y[i + 1] - y[i - 1]) / (x[i + 1] - x[i - 1])
 
