@@ -83,44 +83,23 @@ def detect_candidate_peaks(
     return peak_indices
 
 
-# 5. PENCARIAN PUNCAK DENGAN METODE PILIHAN
+# 5. PENCARIAN PUNCAK 
 
-def refine_peak(x, y, start_x, method="gradient_ascent"):
+def refine_peak(x, y, start_x):
 
-    #Memperhalus posisi puncak menggunakan metode tertentu.
+    # Memperhalus posisi puncak menggunakan Gradient Ascent.
 
-    if method == "gradient_ascent":
-        return gradient_ascent_peak(x, y, start_x)
-
-    elif method == "newton_raphson":
-        return newton_raphson_peak(x, y, start_x)
-
-    elif method == "bisection":
-        index = np.searchsorted(x, start_x)
-
-        left_index = max(0, index - 1)
-        right_index = min(len(x) - 1, index + 1)
-
-        return bisection_peak(
-            x,
-            y,
-            x[left_index],
-            x[right_index]
-        )
-
-    else:
-        raise ValueError(f"Metode tidak dikenal: {method}")
+    return gradient_ascent_peak(x, y, start_x)
 
 
 def detect_all_peaks(
     x,
     y,
     min_distance=10,
-    prominence_ratio=0.05,
-    method="gradient_ascent"
+    prominence_ratio=0.05
 ):
     # Mendeteksi seluruh kandidat puncak dan memperhalus
-    # posisi setiap puncak menggunakan metode pilihan.
+    # posisi setiap puncak menggunakan grad asc
 
     # Mengembalikan array posisi puncak (x).
 
@@ -151,12 +130,7 @@ def detect_all_peaks(
     for index in peak_indices:
         start_x = x[index]
 
-        result = refine_peak(
-            x,
-            y,
-            start_x,
-            method
-        )
+        result = refine_peak(x, y, start_x)
 
         if result is not None:
             peak_x, _ = result
